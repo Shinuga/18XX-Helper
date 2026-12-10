@@ -1,5 +1,5 @@
 /* Service worker for offline use. The build fills in VERSION and FILES (see offline-plugin.ts). */
-const VERSION = "19d464cb188a";
+const VERSION = "142f086f0e16";
 const CACHE = `route-desk-${VERSION}`;
 const FILES = [
   "./",
@@ -12,8 +12,8 @@ const FILES = [
   "./assets/ZenKakuGothicNew-700-latin-Dgv0FPyh.woff2",
   "./assets/ZenKakuGothicNew-900-latin-Br6kKb4x.woff2",
   "./assets/index-BTVW7g8b.css",
-  "./assets/index-DRcrdOXZ.js",
-  "./assets/worker-BCr_dgBQ.js",
+  "./assets/index-Ekfu6aFN.js",
+  "./assets/worker-D3MNZ0Ed.js",
   "./favicon.svg",
   "./index.html"
 ];
@@ -44,8 +44,7 @@ self.addEventListener("message", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
-  if (!req.url.startsWith(BASE)) return;
+  if (req.method !== "GET" || !req.url.startsWith(BASE)) return;
 
   if (req.mode === "navigate") {
     event.respondWith(
